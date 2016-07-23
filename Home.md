@@ -3,11 +3,11 @@ LIBSOL - A Library for Scalable Online Learning Algorithms
 
 LIBSOL is an open-source library for scalable online learning with high-dimensional data. The library provides a family of regular and sparse online learning algorithms for large-scale binary and multi-class classification tasks with high efficiency, scalability, portability, and extensibility. We provide easy-to-use command-line tools, python wrappers and library calls for users and developers, and comprehensive documents for both beginners and advanced users. LIBSOL is not only a machine learning toolbox, but also a comprehensive experimental platform for online learning research. Experiments demonstrate that LIBSOL is highly efficient and scalable for large-scale learning with high-dimensional data.
 
-- [Installation](Install.md)
-- [Command Line Tools](Command.md)
+- [Installation](Install)
+- [Command Line Tools](Command)
 - [Library Call](Library.md)
-- [Design & Extension](Design.md)
-- [Examples](Example.md)
+- [Design & Extension](Design)
+- [Examples](Example)
 
 Features
 ============
