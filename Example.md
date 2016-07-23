@@ -26,7 +26,7 @@ The training time of LIBSOL(OGD and AROW algorithm), VW and LIBLINEAR are:
 The test accuracy of LIBSOL(OGD algorithm), VW and LIBLINEAR are:
 
 | dataset |  LIBSOL(OGD) | LIBSOL(AROW)  | VW    | LIBLINEAR |
-| :-----: |  :---------: | :-----------: | :===: | :-------: | 
+| :-----: |  :---------: | :-----------: | :---: | :-------: | 
 | a1a     |  0.8363      | 0.8402       | 0.8326| **0.8425**|
 | mnist   |  0.9930      | **0.9945**            | -     | 0.9183         |
 | rcv1 | 0.9727 | **0.9766** | 0.9754 | - |
