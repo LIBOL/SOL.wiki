@@ -6,7 +6,7 @@ and LIBLINEAR. We provided examples on four datasets, from small scale low
 dimensional to large scale high dimensional. The dataset sizes are:
 
 | dataset | #train |  dim   | #class | 
-| :=====: | :====: | :====: | :====: |
+| :-----: | :----: | :---: | :-----: |
 | a1a |  1605 | 119 | 2|
 | mnist |  60000 | 780 | 10|
 | rcv1 | 677399  | 47236 | 2|
@@ -16,7 +16,7 @@ dimensional to large scale high dimensional. The dataset sizes are:
 The training time of LIBSOL(OGD and AROW algorithm), VW and LIBLINEAR are:
 
 | dataset |  LIBSOL(OGD) | LIBSOL(AROW) | VW    | LIBLINEAR |
-| :=====: |  :=========: | :==========: | :===: | :=======: | 
+| :-----: |  :---------: | :----------: | :---: | :-------: | 
 | a1a |  0.0019 | 0.0018 | **0.0571** | 0.0356 |
 | mnist |  1.4165 | 1.4110 | - | **145.5023** |
 | rcv1 |  8.4109 | 8.4390 | 11.3581 | **77.9274** | 
@@ -25,8 +25,8 @@ The training time of LIBSOL(OGD and AROW algorithm), VW and LIBLINEAR are:
 
 The test accuracy of LIBSOL(OGD algorithm), VW and LIBLINEAR are:
 
-| dataset |  LIBSOL(OGD) | LIBSOL(AROW) | VW    | LIBLINEAR |
-| :=====: |  :=========: | :==========: | :===: | :=======: | 
+| dataset |  LIBSOL(OGD) | LIBSOL(AROW)  | VW    | LIBLINEAR |
+| :-----: |  :---------: | :-----------: | :===: | :-------: | 
 | a1a     |  0.8363      | 0.8402       | 0.8326| **0.8425**|
 | mnist   |  0.9930      | **0.9945**            | -     | 0.9183         |
 | rcv1 | 0.9727 | **0.9766** | 0.9754 | - |
