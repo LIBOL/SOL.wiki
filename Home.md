@@ -108,7 +108,7 @@ LIBSOL is released under the Apache 2.0 open source license.
 Please cite LIBSOL in your publications if it helps your research:
 
 @article{libsol2016,<br>
-Author = {Wu, Yue and Hoi, Steven C.H. and Yue, Nenghai},<br>
+Author = {Wu, Yue and Hoi, Steven C.H. and Yu, Nenghai},<br>
 Journal = {SMU Technical Report (SMU-TR-2016-07-25)},<br>
 Title = {LIBSOL: A Library for Scalable Online Learning Algorithms},<br>
 Year = {2016},<br>
