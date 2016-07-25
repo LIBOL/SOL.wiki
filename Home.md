@@ -100,4 +100,7 @@ Specifically, LIBSOL consists of a family of:
     - Ada-FOBOS-L1: Ada-FOBOS with l1 regularization
     - Ada-RDA-L1: Ada-RDA with l1 regularization
 
+Additional Information
+======================
 
+For any questions and comments, please send your email to chhoi@smu.edu.sg
