@@ -17,9 +17,9 @@ The following steps show how Ada-FOBOS and Ada-FOBOS-L1 Algorithms work.
   1. receive new example **x_t**
   2. predict results: 
 
-    ```      
-    y_t = w_t * x_t
-    ```
+  ```      
+  y_t = w_t * x_t
+  ```
 
   3. suffer loss **l_t**
   4. calculate gradient **g_t** with respect to **w_t**
