@@ -8,6 +8,7 @@ LIBSOL is an open-source library for scalable online learning with high-dimensio
 - [Library Call](Library)
 - [Design & Extension](Design)
 - [Examples](Example)
+- [Extension Example](Extension-Example)
 
 Features
 ============
