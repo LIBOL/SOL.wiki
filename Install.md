@@ -104,9 +104,9 @@ $ set path=<path_to_cmake>;%path%
 
 ```bash
 #Generate Visual Studio 2013 Projects
-$ cmake  -G "Visual Studio 13 2013" ..
+$ cmake  -G "Visual Studio 12 2013" ..
 #Generate 64-bit Visual Studio 2013 Projects
-$ cmake  -G "Visual Studio 13 2013 Win64" ..
+$ cmake  -G "Visual Studio 12 2013 Win64" ..
 #Generate Visual Studio 2015 Projects
 $ cmake  -G "Visual Studio 14 2015" ..
 #Generate 64-bit Visual Studio 2015 Projects
