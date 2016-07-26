@@ -135,7 +135,7 @@ The number of updates with respect to the training iterations are: ![](rcv1-upda
 
 The training error rate with respect to the training iterations are: ![](rcv1-error-rate.png)
 
-To compare the sparse online learning algorithms, the test error rate compared to the model sparsity is: ![](rcv1-sparsity-test-error.png)
+To compare the sparse online learning algorithms, the test error rate compared to the model sparsity is: ![](rcv1-sparsity.png)
 
 
 ## URL example
