@@ -69,6 +69,28 @@ Initialization of Model means to create a model instance. There are two ways: tr
 
     - **param_val**: value string of the parameter.
 
+3. **Get Model Parameter**
+
+  ```c++
+  	void* lsol_GetModelParameters(void* model, lsol_get_parameter_callback callback, void* user_context);
+  ```
+
+    - **model**: the model instance;
+
+    - **callback**: callback function to handle the parameters;
+
+    - **user_context**: flexible place to handle the parameter name and value
+
+  ```c++
+    typedef void (*lsol_get_parameter_callback)(void* user_context, const char* param_name, const char* param_val);;
+  ```
+
+    - **user_context**: flexible place to handle the parameter name and value
+
+    - **param_name**: name of the parameter ('loss', 'eta', etc.);
+
+    - **param_val**: value string of the parameter.
+
 ## Training & Testing
 
 The API to train a model is:
@@ -91,6 +113,27 @@ void lsol_Test(void* model, void* data_iter, const char* output_path);
 
 - ** output_path**: path to save the predicted results, if no need to save, set to NULL.
 
+The API to get the detailed prediction results of a model is:
+
+```c++
+int lsol_Predict(void* model, void* data_iter, lsol_predict_callback callback, void* user_context);
+```
+- **model** model to be tested
+- ** data_iter** data iterator
+- ** callback** callback to handle the predicted results
+- ** user_context** flexible place to handle predicted results
+
+- **return** number of samples processed
+
+The callback is defined as:
+```c++
+typedef void (*lsol_predict_callback)(void* user_context, double label, double predict, int cls_num, float* scores);
+```
+- **user_context** flexible place to handle predicted results
+- **label** groundtruth label
+- **predict** predicted label
+- **cls_num** number of classses
+- **scores** predicted scores
 
 ## Finalization
 

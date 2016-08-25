@@ -1,12 +1,24 @@
 Installation
 ===========================================================================
 
-LIBSOL features a very simple installation procedure. The project is managed by
-**CMake**. There exists a **CMakeLists.txt** in the root directory of
-LIBSOL. Note that all the following are tested on "*CMake 2.8.12*". Lower versions
-of cmake may work, but are not ensured.
+LIBSOL features a very simple installation procedure. 
 
-##Getting the code
+Users can either install the C++ executables or python scripts. They provide similar interfaces (**libsol_train** for training and **libsol_test** for testing). To choose the best method:
+
++ If you are working on C/C++ or other non-python languages, you should choose the C++
+  executables and dynamic libraries.
+
++ If you are a python worker, then just try the python scripts.
+
+**NOTE**:
+
+Both the python scripts and C++ executables & Libraries are dependent on the same C++ codes.
+
+## Install from Source
+
+The project is managed by **CMake**. There exists a **CMakeLists.txt** in the root directory of LIBSOL. Note that all the following are tested on "*CMake 2.8.12*". Lower versions of cmake may work, but are not ensured.
+
+###Getting the code
 
 The latest version of LIBSOL is always available via "github" by invoking one
 of the following:
@@ -19,19 +31,18 @@ $ git clone git://github.com/LIBOL/LIBSOL.git
 $ git clone https://github.com/LIBOL/LIBSOL.git
 ```
 
-## Installation on Linux/Unix/MacOS
+### Build C++ Executables and Dynamic Libraries on Linux/Unix/MacOS
 
 The following steps have been tested for Ubuntu 14.04,  Centos 6.6 (with "devtoolset-2" installed for the latter one), and OS X 10.10, but should work with other Unix
 like distributions as well, as long as it provides a "C++11" compiler.
 
-### Required Packages
+#### Required Packages
 
   - g++(>=4.8.2) or clang++(>=3.3);
   - CMake 2.8.12 or higher;
-  -  Python 2.7 (required for python wrappers, otherwise optional)
 
 
-### Build from source
+#### Build from source
 
 1. Navigate to the root directory of LIBSOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries.
 
@@ -59,17 +70,16 @@ By default, LIBSOL will be installed in the directory "*LIBSOL/dist*". If you wa
 $ cmake -DPREFIX=/usr/local ..
 ```
 
-## Install on Windows
+### Build C++ Executables and Dynamic Libraries on Windows
 
 The following steps have been tested on Visual Studio 2013  and Visual Studio 2015. Lower versions of Visual Studio do not provide full support of C++11 features.
 
-### Required Packages
+#### Required Packages
 
   - Visual Studio 2013, 2015, or higher
   - CMake 2.8.12 or higher
-  - Python 2.7 (required if you want to use the python wrappers)
 
-### Build from source
+#### Build from source
 
 1.  Navigate to the root directory of LIBSOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries. Then follow either Step 2 or Step 3.
 
@@ -114,25 +124,72 @@ $ cmake  -G "Visual Studio 14 2015 Win64" ..
 ```
   5. Open **LIBSOL.sln**, Rebuild **ALL_BUILD** project and then build **INSTALL** project.
 
-## Install Python Wrappers
+### Build Python Scripts
 
-To install python wrappers:
+We highly recommend users to install python packages in a virtual enviroment.
 
-```bash
-$ cd LIBSOL/python && pip install -r requirements.txt
-```
-**Known Issues of Python Wrappers**:
+1. Prerequisites
 
-- The wrappers are tested on Windows with Anaconda python distribution.
+    + C++11 Compiler:
+        - g++(>4.8.2) or clang++(>3.3) on Unix/Linux/MinGW/Cygwin
+        - Visual Studio 2013 or higher on Windows
+    + Python2.7 (Anaconda is highly recommend on Windows)
+
+1. For on Unix/Linux/MacOS Users
+
+    + Create and Activate a new virtual environment
+
+            $ virtualenv --system-site-packages pyenv
+            $ source pyenv/bin/activate
+
+    + Build and install the python scripts
+
+            $ python setup.py build
+            $ python setup.py install
+
+2. For Windows Users
+
+    Windows Users still need **Visual Studio** to compile the codes. Besides,
+    we high recommend to install [Anaconda](https://www.continuum.io/) as the
+    python environment. If you are a [Canopy](https://www.enthought.com/) user,
+    the procedures are similar except for the creation of virtual environment.
+
+    + Open a Command Prompt and go to the source directory
+
+            $ cd <LIBSOL>
+
+    + Create and Activate a new virtual enviroment
+
+            $ virtualenv --system-site-packages pyenv
+            $ pyenv/Scripts/activate
+
+    + Set up the build environment
+
+        By default, Anaconda requires the Visual C++ 9.0 (Visual Studio 2008) to compile the native
+        codes. However, this is a very old compiler. We recommend to use the
+        following tricks  to user new visual studio compilers.
+
+            $ cd <Anaconda>\Lib\distutils
+            $ backup msvc9compiler.py
+            $ open msvc9compiler.py
+            $ find the line 'majorVersion=int(s[:2]) - 6'
+            $ change the line to 'majorVersion=12' for Visual Studio 2013 or
+            $ change the line to 'majorVersion=14' for Visual Studio 2015 or
+
+    + Build and install the python scripts
+
+            $ python setup.py build
+            $ python setup.py install
+
+    + Revert the changes to Anaconda if you are not sure its influences in the
+      future.
+
+## Known Issues of Python Wrappers
 
 - On MacOS, the default python is not a framework build.  Seems matplotlib does not work properly. See [here](http://matplotlib.org/faq/virtualenv_faq.html) for more details. We recommend the Anaconda python distribution.
 
 - On MacOS, if you met the 'Value Error: unknown locale: UTF-8' error, fix by:
 
-```bash
-$ export LC_ALL=en_US.UTF-8
-$ export LANG=en_US.UTF-8
-```
-
-**Note**: Both 32-bit and 64-bit programs are ok to build and run. But if users want to use the python wrapper, it's required that the architectures of ``python`` and LIBSOL are the same, i.e., 64-bit ``python`` can only use 64-bit LIBSOL, 32-bit ``python`` can only use 32-bit LIBSOL.
+        $ export LC_ALL=en_US.UTF-8
+        $ export LANG=en_US.UTF-8
 

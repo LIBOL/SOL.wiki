@@ -266,13 +266,12 @@ test time: 0.016 seconds
 ```
 
 ## Python Wrapper
-The library provides python wrappers for users. The similar command line toos are "**libsol_train.py**" and "**libsol_test.py**". The usage are almost exactly the same as "**libsol_train**" and "**libsol_test**", except that "**libsol_train.py**" provides the **cross validation** function. For example, if users want to do a 5-fold GridSearch Cross Validation in the range *[2^-5,2^-4,...,2^4, 2^5]* for parameter "r" of "AROW", the command and output will be:
+The library provides python wrappers for users. The command line tools are the same("**libsol_train**" and "**libsol_test**"). The usage are almost the same, except that "**libsol_train.py**" provides the **cross validation** function. For example, if users want to do a 5-fold GridSearch Cross Validation in the range *[2^-5,2^-4,...,2^4, 2^5]* for parameter "r" of "AROW", the command and output will be:
 
 ```bash
-$ python python/libsol_train.py -a arow --cv r=0.03125:2:32 -f 5 \ data/a1a arow.model
+$ libsol_train -a arow --cv r=0.03125:2:32 -f 5 \ data/a1a arow.model
 cross validation parameters: [('r', 2.0)]
 ```
 
-For advanced users, they can **import Model from lsol_core** to their own python scripts. The **Model** class provides the  **train** and
-**test** functions for embedded usage of LBISOL.
+For advanced users, they can **from pylsol import LSOL** to their own python scripts. The **LSOL** class provides similar interfaces as scikit-learn classifiers.
 
