@@ -3,7 +3,7 @@ Installation
 
 LIBSOL features a very simple installation procedure. 
 
-Users can either install the C++ executables or python scripts. They provide similar interfaces (**libsol_train** for training and **libsol_test** for testing). To choose the best method:
+Users can either install the C++ executables or python scripts. They provide similar interfaces (**lsol_train** for training and **lsol_test** for testing). To choose the best method:
 
 + If you are working on C/C++ or other non-python languages, you should choose the C++
   executables and dynamic libraries.
