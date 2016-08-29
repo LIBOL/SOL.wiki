@@ -1,9 +1,9 @@
 Installation
 ===========================================================================
 
-LIBSOL features a very simple installation procedure. 
+SOL features a very simple installation procedure. 
 
-Users can either install the C++ executables or python scripts. They provide similar interfaces (**lsol_train** for training and **lsol_test** for testing). To choose the best method:
+Users can either install the C++ executables or python scripts. They provide similar interfaces (**sol_train** for training and **sol_test** for testing). To choose the best method:
 
 + If you are working on C/C++ or other non-python languages, you should choose the C++
   executables and dynamic libraries.
@@ -16,19 +16,19 @@ Both the python scripts and C++ executables & Libraries are dependent on the sam
 
 ## Install from Source
 
-The project is managed by **CMake**. There exists a **CMakeLists.txt** in the root directory of LIBSOL. Note that all the following are tested on "*CMake 2.8.12*". Lower versions of cmake may work, but are not ensured.
+The project is managed by **CMake**. There exists a **CMakeLists.txt** in the root directory of SOL. Note that all the following are tested on "*CMake 2.8.12*". Lower versions of cmake may work, but are not ensured.
 
 ###Getting the code
 
-The latest version of LIBSOL is always available via "github" by invoking one
+The latest version of SOL is always available via "github" by invoking one
 of the following:
 
 ```bash
 # For the traditional ssh-based Git interaction:
-$ git clone git://github.com/LIBOL/LIBSOL.git
+$ git clone git://github.com/LIBOL/SOL.git
 
 # For HTTP-based Git interaction
-$ git clone https://github.com/LIBOL/LIBSOL.git
+$ git clone https://github.com/LIBOL/SOL.git
 ```
 
 ### Build C++ Executables and Dynamic Libraries on Linux/Unix/MacOS
@@ -44,10 +44,10 @@ like distributions as well, as long as it provides a "C++11" compiler.
 
 #### Build from source
 
-1. Navigate to the root directory of LIBSOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries.
+1. Navigate to the root directory of SOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries.
 
 ```bash
-$ cd LIBSOL && mkdir build && cd build
+$ cd SOL && mkdir build && cd build
 ```
 
 2. Generate and build the project files.
@@ -64,7 +64,7 @@ $ make install
 $ cmake -G"Xcode" ..
 ```
 
-By default, LIBSOL will be installed in the directory "*LIBSOL/dist*". If you want to change the installation directory, set the "**PREFIX**" variable when using "cmake".
+By default, SOL will be installed in the directory "*SOL/dist*". If you want to change the installation directory, set the "**PREFIX**" variable when using "cmake".
 
 ```bash
 $ cmake -DPREFIX=/usr/local ..
@@ -81,7 +81,7 @@ The following steps have been tested on Visual Studio 2013  and Visual Studio 20
 
 #### Build from source
 
-1.  Navigate to the root directory of LIBSOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries. Then follow either Step 2 or Step 3.
+1.  Navigate to the root directory of SOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries. Then follow either Step 2 or Step 3.
 
 2.  Install with CMake GUI.
 
@@ -91,7 +91,7 @@ The following steps have been tested on Visual Studio 2013  and Visual Studio 20
 
   3. After finish configuration, click **Generate**. ![](cmake_configure.png)
 
-  4. Open **LIBSOL.sln**, Rebuild the **ALL_BUILD** project and then build the **INSTALL** project. ![](rebuild.png) ![](install.png)
+  4. Open **SOL.sln**, Rebuild the **ALL_BUILD** project and then build the **INSTALL** project. ![](rebuild.png) ![](install.png)
 
 3. Install from command line.
 
@@ -99,10 +99,10 @@ Before this step, you should make sure that **cmake** is in the environment path
 
   1.  Search **cmd** in "*Start Menu*" and open it.
 
-  2.  Navigate to the root directory of LIBSOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries.
+  2.  Navigate to the root directory of SOL and  create a temporary directory  to put the generated project files, as well the object files and output binaries.
 
 ```bash
-$ cd LIBSOL && mkdir build && cd build
+$ cd SOL && mkdir build && cd build
 ```
   3. If **cmake** is not in environment path, add by executing the following command:
 
@@ -122,7 +122,7 @@ $ cmake  -G "Visual Studio 14 2015" ..
 #Generate 64-bit Visual Studio 2015 Projects
 $ cmake  -G "Visual Studio 14 2015 Win64" ..
 ```
-  5. Open **LIBSOL.sln**, Rebuild **ALL_BUILD** project and then build **INSTALL** project.
+  5. Open **SOL.sln**, Rebuild **ALL_BUILD** project and then build **INSTALL** project.
 
 ### Build Python Scripts
 
@@ -156,7 +156,7 @@ We highly recommend users to install python packages in a virtual enviroment.
 
     + Open a Command Prompt and go to the source directory
 
-            $ cd <LIBSOL>
+            $ cd <SOL>
 
     + Create and Activate a new virtual enviroment
 

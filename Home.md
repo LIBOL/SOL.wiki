@@ -1,7 +1,7 @@
-LIBSOL - A Library for Scalable Online Learning
+SOL - A Library for Scalable Online Learning
 =========================================================
 
-LIBSOL is an open-source library for scalable online learning with high-dimensional data. The library provides a family of regular and sparse online learning algorithms for large-scale binary and multi-class classification tasks with high efficiency, scalability, portability, and extensibility. We provide easy-to-use command-line tools, python wrappers and library calls for users and developers, and comprehensive documents for both beginners and advanced users. LIBSOL is not only a machine learning toolbox, but also a comprehensive experimental platform for online learning research. Experiments demonstrate that LIBSOL is highly efficient and scalable for large-scale learning with high-dimensional data.
+SOL is an open-source library for scalable online learning with high-dimensional data. The library provides a family of regular and sparse online learning algorithms for large-scale binary and multi-class classification tasks with high efficiency, scalability, portability, and extensibility. We provide easy-to-use command-line tools, python wrappers and library calls for users and developers, and comprehensive documents for both beginners and advanced users. SOL is not only a machine learning toolbox, but also a comprehensive experimental platform for online learning research. Experiments demonstrate that SOL is highly efficient and scalable for large-scale learning with high-dimensional data.
 
 - [Installation](Install)
 - [Command Line Tools](Command)
@@ -18,7 +18,7 @@ The whole package is designed for high efficiency, scalability, portability, and
 
 - **Scalability**: Data samples are stored in a sparse structure. All operations are optimized around the sparse data structure. 
 
-- **Portability**: All the codes follow the C++11 standard, and there is no dependency on external libraries. We use **cmake** to organize the project so that users on different platforms can build the library easily. LIBSOL thus can run on almost every platform. 
+- **Portability**: All the codes follow the C++11 standard, and there is no dependency on external libraries. We use **cmake** to organize the project so that users on different platforms can build the library easily. SOL thus can run on almost every platform. 
 
 - **Extensibility**: 
 
@@ -39,7 +39,7 @@ The whole package is designed for high efficiency, scalability, portability, and
 		}
 	}
   ```
-	Compact implementation of the core function of "*ALMA*" algorithm in LIBSOL.
+	Compact implementation of the core function of "*ALMA*" algorithm in SOL.
 
   ```c++
   Vector<float> w; //weight vector
@@ -76,7 +76,7 @@ It's obvious that the traditional implementation is tedious. It's also much hard
 Algorithms
 ============
 
-Specifically, LIBSOL consists of a family of:
+Specifically, SOL consists of a family of:
 + First Order Online feature selection algorithms:
     - Perceptron: The Perceptron Algorithm(Rosenblatt, 1958)
     - OGD: Online Gradient Descent(Zinkevich, 2003)
@@ -104,14 +104,14 @@ Specifically, LIBSOL consists of a family of:
 Additional Information
 ======================
 
-LIBSOL is released under the Apache 2.0 open source license.
+SOL is released under the Apache 2.0 open source license.
 
-Please cite LIBSOL in your publications if it helps your research:
+Please cite SOL in your publications if it helps your research:
 
 @article{libsol2016,<br>
 Author = {Wu, Yue and Hoi, Steven C.H. and Yu, Nenghai},<br>
 Journal = {SMU Technical Report (SMU-TR-2016-07-25)},<br>
-Title = {LIBSOL: A Library for Scalable Online Learning Algorithms},<br>
+Title = {SOL: A Library for Scalable Online Learning Algorithms},<br>
 Year = {2016},<br>
 url= {http://libsol.stevenhoi.org}<br>
 }

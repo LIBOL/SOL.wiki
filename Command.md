@@ -1,7 +1,7 @@
 Command Line Tools
 ==================
 
-LIBSOL provides a set of useful command line tools related to data processing and model training/testing.
+SOL provides a set of useful command line tools related to data processing and model training/testing.
 
 ## Data Formats and Preprocessing Tools
 
@@ -31,12 +31,12 @@ Data formats supported by this software package  are "svmlight" (commonly used i
 
 ## Training Tool
 
-The training tool is **lsol_train**. Running **lsol_train** without any arguments or with "--help/-h" will produce a message which briefly explains each argument.
+The training tool is **sol_train**. Running **sol_train** without any arguments or with "--help/-h" will produce a message which briefly explains each argument.
 
-The command to call **lsol_train** is:
+The command to call **sol_train** is:
 
 ```bash
-$ lsol_train [options] ... train_file [model_file]
+$ sol_train [options] ... train_file [model_file]
 ```
 
 Options include "**General Options**", "**IO Options**" and  "**Model Options**".
@@ -50,7 +50,7 @@ Options include "**General Options**", "**IO Options**" and  "**Model Options**"
  The "-s" option is to help users know what the library can do (what kind of algorithms are implemented, what kind of data formats are supported, what kind of loss functions are implemented, etc.) without checking the code.  The available arguments include "reader", "writer", "model", and "loss". For example, running with "model" will show users the available algorithms as follows:
 
  ```bash
- $ lsol_train -s model
+ $ sol_train -s model
  [output is:]
  ada-fobos-l1:   Adaptive Subgradient FOBOS with l1 regularization
  ada-fobos:      Adaptive Subgradient FOBOS
@@ -76,7 +76,7 @@ Options include "**General Options**", "**IO Options**" and  "**Model Options**"
  And Running with "reader" will show users the data readers for all support data formats:
 
  ```bash
- $ lsol_train -s reader
+ $ sol_train -s reader
  bin:    binary format data reader
  csv:    csv format data reader
  svm:    libsvm format data reader
@@ -142,7 +142,7 @@ Options include "**General Options**", "**IO Options**" and  "**Model Options**"
   So the options can be:
 
   ```bash
-  $ lsol_train -a ogd --params "eta=0.1;power_t=1;t=100" data_path
+  $ sol_train -a ogd --params "eta=0.1;power_t=1;t=100" data_path
   ```
 
   The following table shows the algorithms and their correspondent parameters.
@@ -170,12 +170,12 @@ Options include "**General Options**", "**IO Options**" and  "**Model Options**"
 | SOP | a | parameter for positive definite normalization matrix |
 
 
-We provide an example to show how to use lsol_train and explain the details of how lsol_train works.  The dataset we use will be "a1a" provided in the "data" folder.
+We provide an example to show how to use sol_train and explain the details of how sol_train works.  The dataset we use will be "a1a" provided in the "data" folder.
 
 The command for training wit default algorithm is as the following shows.
 
 ```bash
-$ lsol_train data/a1a
+$ sol_train data/a1a
 ```
 
 Output of the above command will be:
@@ -226,32 +226,32 @@ model sparsity: 15.1260%
 - **Summary**: The final training accuracy, time cost, and model sparsity.
 
 
-By default, LIBSOL use the "OGD" algorithm to learn a model. If users want to try another algorithm ("AROW" for example) and save the learnt model to a file ("arow.model"):
+By default, SOL use the "OGD" algorithm to learn a model. If users want to try another algorithm ("AROW" for example) and save the learnt model to a file ("arow.model"):
 
 ```bash
-$ lsol_train -a arow data/a1a arow.model
+$ sol_train -a arow data/a1a arow.model
 ```
 
 Each algorithm may have its own parameters as illustrated in "Model Options".  The following command changes the default value of parameter "r" to "2.0":
 
 ```bash
-$ lsol_train -a arow --params r=2.0 data/a1a arow.model
+$ sol_train -a arow --params r=2.0 data/a1a arow.model
 ```
 
 In some cases we want to finetune from a pre-trained model, the command is:
 ```bash
-$ lsol_train -m arow.model data/a1a arow2.model
+$ sol_train -m arow.model data/a1a arow2.model
 ```
 
 
 ## Test Tool
-The test tool is **lsol_test**. The test command is:
+The test tool is **sol_test**. The test command is:
 
 ```bash
-$ lsol_test model_file data_file [predict_file]
+$ sol_test model_file data_file [predict_file]
 ```
 
-- **model_file**   :  model trained by lsol_train
+- **model_file**   :  model trained by sol_train
 
 - **data_file**    :  path to test data
 
@@ -260,18 +260,18 @@ $ lsol_test model_file data_file [predict_file]
 For exmaple, We can test with the learned model:
 
 ```bash
-$ lsol_test arow.model data/a1a.t predict.txt
+$ sol_test arow.model data/a1a.t predict.txt
 test accuracy: 0.8437
 test time: 0.016 seconds
 ```
 
 ## Python Wrapper
-The library provides python wrappers for users. The command line tools are the same("**lsol_train**" and "**lsol_test**"). The usage are almost the same, except that "**lsol_train.py**" provides the **cross validation** function. For example, if users want to do a 5-fold GridSearch Cross Validation in the range *[2^-5,2^-4,...,2^4, 2^5]* for parameter "r" of "AROW", the command and output will be:
+The library provides python wrappers for users. The command line tools are the same("**sol_train**" and "**sol_test**"). The usage are almost the same, except that "**sol_train.py**" provides the **cross validation** function. For example, if users want to do a 5-fold GridSearch Cross Validation in the range *[2^-5,2^-4,...,2^4, 2^5]* for parameter "r" of "AROW", the command and output will be:
 
 ```bash
-$ lsol_train -a arow --cv r=0.03125:2:32 -f 5 \ data/a1a arow.model
+$ sol_train -a arow --cv r=0.03125:2:32 -f 5 \ data/a1a arow.model
 cross validation parameters: [('r', 2.0)]
 ```
 
-For advanced users, they can **from pylsol import LSOL** to their own python scripts. The **LSOL** class provides similar interfaces as scikit-learn classifiers.
+For advanced users, they can **from pysol import SOL** to their own python scripts. The **SOL** class provides similar interfaces as scikit-learn classifiers.
 

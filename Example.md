@@ -1,4 +1,4 @@
-Examples to use LIBSOL 
+Examples to use SOL 
 ========================================
 
 The **experiments** folder contains some scripts for a comparison of online learning algorithms, as well as the comparison with another two toolboxes: VW
@@ -13,9 +13,9 @@ dimensional to large scale high dimensional. The dataset sizes are:
 | url | 2146552  | 3231961 | 2|
 | webspam | 300000  | 16609143 | 2|
 
-The training time of LIBSOL(OGD and AROW algorithm), VW and LIBLINEAR are:
+The training time of SOL(OGD and AROW algorithm), VW and LIBLINEAR are:
 
-| dataset |  LIBSOL(OGD) | LIBSOL(AROW) | VW    | LIBLINEAR |
+| dataset |  SOL(OGD) | SOL(AROW) | VW    | LIBLINEAR |
 | :-----: |  :---------: | :----------: | :---: | :-------: | 
 | a1a |  0.0019 | 0.0018 | **0.0571** | 0.0356 |
 | mnist |  1.4724 | 1.4680 | 1.8747 | **145.5023** |
@@ -23,9 +23,9 @@ The training time of LIBSOL(OGD and AROW algorithm), VW and LIBLINEAR are:
 | url |  12.1774 | 13.6496 | **24.8073** | 893.8768 | 
 | webspam |  203.5114 | 198.9504 | 249.3320 | **1708.8001** | 
 
-The test accuracy of LIBSOL(OGD algorithm), VW and LIBLINEAR are:
+The test accuracy of SOL(OGD algorithm), VW and LIBLINEAR are:
 
-| dataset |  LIBSOL(OGD) | LIBSOL(AROW)  | VW    | LIBLINEAR |
+| dataset |  SOL(OGD) | SOL(AROW)  | VW    | LIBLINEAR |
 | :-----: |  :---------: | :-----------: | :---: | :-------: | 
 | a1a     |  0.8363      | 0.8402       | 0.8326| **0.8425**|
 | mnist   |  0.9171      | **0.9226**            | 0.9125    | 0.9183         |

@@ -1,14 +1,14 @@
 Library Call
 ============
 
-LIBSOL provides a dynamic library named "**lsol.dll**" on Windows or "**liblsol.so**" on Unix like systems.  Interfaces of the library are comprised of three parts: **initialization**, **training/testing**, and **finalization**.
+SOL provides a dynamic library named "**sol.dll**" on Windows or "**libsol.so**" on Unix like systems.  Interfaces of the library are comprised of three parts: **initialization**, **training/testing**, and **finalization**.
 
 ## Initialization of IO
 
 Initialization of IO means to create a data iterator. The API is:
 
 ```c++
-void* lsol_CreateDataIter(int batch_size, int buf_size);
+void* sol_CreateDataIter(int batch_size, int buf_size);
 ```
 - **batch_size**: the number of data samples in each mini-batch while loading data;
 
@@ -17,7 +17,7 @@ void* lsol_CreateDataIter(int batch_size, int buf_size);
 With the created data iterator, users can load one or more data sequentially.  The API is:
 
 ```c++
-void* lsol_LoadData(void* data_iter, const char* path, const char* format, int pass_num);
+void* sol_LoadData(void* data_iter, const char* path, const char* format, int pass_num);
 ```
 
 - ** data_iter**: the created data iterator;
@@ -28,7 +28,7 @@ void* lsol_LoadData(void* data_iter, const char* path, const char* format, int p
 
 - ** pass_num**: number of passes to go through the data.
 
-**Note**: **lsol_LoadData** can be called multiple times to add multiple training data. The data will be processed sequentially as they are added to the data iterator. This is in accordance with the target of online learning, where the data distribution may change over time.
+**Note**: **sol_LoadData** can be called multiple times to add multiple training data. The data will be processed sequentially as they are added to the data iterator. This is in accordance with the target of online learning, where the data distribution may change over time.
 
 ## Initialization of Model
 
@@ -38,7 +38,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
 
   Create a new clean model for training from scratch:
   ```c++
-  void* lsol_CreateModel(const char* name, int class_num);
+  void* sol_CreateModel(const char* name, int class_num);
   ```
 
 
@@ -52,7 +52,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
   Load an existing model for continuous training:
 
   ```c++
-  void* lsol_RestorModel(const char* model_path);
+  void* sol_RestorModel(const char* model_path);
   ```
 
     - **model_path**: path to existing model
@@ -60,7 +60,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
 3. **Set Model Parameter**
 
   ```c++
-  	void* lsol_SetModelParameter(void* model, const char* param_name, const char* param_val);
+  	void* sol_SetModelParameter(void* model, const char* param_name, const char* param_val);
   ```
 
     - **model**: the model instance;
@@ -72,7 +72,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
 3. **Get Model Parameter**
 
   ```c++
-  	void* lsol_GetModelParameters(void* model, lsol_get_parameter_callback callback, void* user_context);
+  	void* sol_GetModelParameters(void* model, sol_get_parameter_callback callback, void* user_context);
   ```
 
     - **model**: the model instance;
@@ -82,7 +82,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
     - **user_context**: flexible place to handle the parameter name and value
 
   ```c++
-    typedef void (*lsol_get_parameter_callback)(void* user_context, const char* param_name, const char* param_val);;
+    typedef void (*sol_get_parameter_callback)(void* user_context, const char* param_name, const char* param_val);;
   ```
 
     - **user_context**: flexible place to handle the parameter name and value
@@ -95,7 +95,7 @@ Initialization of Model means to create a model instance. There are two ways: tr
 
 The API to train a model is:
 ```c++
-void lsol_Train(void* model, void* data_iter);
+void sol_Train(void* model, void* data_iter);
 ```
 
 - **model**: the model instance;
@@ -105,7 +105,7 @@ void lsol_Train(void* model, void* data_iter);
 The API to test a model is:
 
 ```c++
-void lsol_Test(void* model, void* data_iter, const char* output_path);
+void sol_Test(void* model, void* data_iter, const char* output_path);
 ```
 - **model**: the trained model instance;
 
@@ -116,7 +116,7 @@ void lsol_Test(void* model, void* data_iter, const char* output_path);
 The API to get the detailed prediction results of a model is:
 
 ```c++
-int lsol_Predict(void* model, void* data_iter, lsol_predict_callback callback, void* user_context);
+int sol_Predict(void* model, void* data_iter, sol_predict_callback callback, void* user_context);
 ```
 - **model** model to be tested
 - ** data_iter** data iterator
@@ -127,7 +127,7 @@ int lsol_Predict(void* model, void* data_iter, lsol_predict_callback callback, v
 
 The callback is defined as:
 ```c++
-typedef void (*lsol_predict_callback)(void* user_context, double label, double predict, int cls_num, float* scores);
+typedef void (*sol_predict_callback)(void* user_context, double label, double predict, int cls_num, float* scores);
 ```
 - **user_context** flexible place to handle predicted results
 - **label** groundtruth label
@@ -140,39 +140,39 @@ typedef void (*lsol_predict_callback)(void* user_context, double label, double p
 Finalization is to release the initialized resources. The functions are:
 
 ```c++
-void lsol_ReleaseDataIter(void** data_iter);
+void sol_ReleaseDataIter(void** data_iter);
 //save model to a file
-void lsol_SaveModel(void* model, const char* model_path);
-void lsol_ReleaseModel(void** model);
+void sol_SaveModel(void* model, const char* model_path);
+void sol_ReleaseModel(void** model);
 ```
 
 ## Use Library on Windows Visual Studio
 
-LIBSOL can only be linked as a dynamic library to support the reflection of class names to class constructors. It is named as "lsol.dll" on
-Windows.  Interface of the library is in "**lsol/c_api.h**".  Suppose LIBSOL is installed into "**LIBSOL/dist**".  The following shows an example to link LIBSOL to another project in Visual Studio 2015.
+SOL can only be linked as a dynamic library to support the reflection of class names to class constructors. It is named as "sol.dll" on
+Windows.  Interface of the library is in "**sol/c_api.h**".  Suppose SOL is installed into "**SOL/dist**".  The following shows an example to link SOL to another project in Visual Studio 2015.
 
 1. Create an empty Win32 C/C++ project.
 
 2. Add **include** path and **library** path to the created project. **Properties** -> **Select All Configurations** -> **VC++ Directories**.
 
-3. Add link libraries to the project. **Linker** -> **Input** -> **add the library**. In **Release** mode, add **lsol.lib**. In **Debug** mode, add **lsold.lib**.
+3. Add link libraries to the project. **Linker** -> **Input** -> **add the library**. In **Release** mode, add **sol.lib**. In **Debug** mode, add **sold.lib**.
 
-4. Test the program. Add a new source file and use the above APIs to test the library. The "**LIBSOL/tools/lsol_c.cc**" is a good example to use the Library Calls.
+4. Test the program. Add a new source file and use the above APIs to test the library. The "**SOL/tools/sol_c.cc**" is a good example to use the Library Calls.
 
 
 ## Use Library on Linux/Unix
 
-Suppose LIBSOL is installed into "**LIBSOL/dist**"}.  On linux, users need to set the include path, library link path, and linked libraries for "gcc/g++/clang/clang++" compilers.
+Suppose SOL is installed into "**SOL/dist**"}.  On linux, users need to set the include path, library link path, and linked libraries for "gcc/g++/clang/clang++" compilers.
 
 1. Include path:
 
   ```bash
-  -I <LIBSOL>/dist/include
+  -I <SOL>/dist/include
   ```
-  Then include "**lsol/c_api.h**" in your source files.
+  Then include "**sol/c_api.h**" in your source files.
 
 2. Link path and library
 
   ```bash
-  -L <LIBSOL>/dist/bin -llsol
+  -L <SOL>/dist/bin -sol
   ```

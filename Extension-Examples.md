@@ -43,10 +43,10 @@ The following steps show how Ada-FOBOS and Ada-FOBOS-L1 Algorithms work.
 
 2. **Create File**
 
-  Since Ada-FOBOS is an online linear algorithm, we first create a new file named **ada_fobos.h** in *include/lsol/model/olm*, in the header, we include the base class **OnlineLinearModel**. We need to define the constructor and destructor of the algorithm.  
+  Since Ada-FOBOS is an online linear algorithm, we first create a new file named **ada_fobos.h** in *include/sol/model/olm*, in the header, we include the base class **OnlineLinearModel**. We need to define the constructor and destructor of the algorithm.  
 
   ```c++
-   #include <lsol/model/online_linear_model.h>
+   #include <sol/model/online_linear_model.h>
 
   class AdaFOBOS: public OnlineLinearModel {
    public:

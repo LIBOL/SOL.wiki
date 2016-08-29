@@ -3,7 +3,7 @@ Design & Extension of the Library
 
 The design principle is to keep the package simple, easy to read and extend.  All codes follow the C++11 standard and need no external libraries. The reason to choose C++ is for feasibility and efficiency in handling large scale high dimensional data. The system is designed so that machine learning researchers can quickly implement a new algorithm with a new idea, and compare it with a large family of existing algorithms without spending much time and efforts in handling large scale data.
 
-In general, LIBSOL is written in a modular way, including **PARIO**(for PARallel IO, whose key component is **DataIter**), **Loss**, and **Model**. User can extend it by inheriting the base classes of these modules and implementing the corresponding interfaces;  Thus, we hope that LIBSOL is not only a machine learning tool, but also a comprehensive experimental platform for conducting online learning research.  The following figure shows the framework of the system.![](framework.png).
+In general, SOL is written in a modular way, including **PARIO**(for PARallel IO, whose key component is **DataIter**), **Loss**, and **Model**. User can extend it by inheriting the base classes of these modules and implementing the corresponding interfaces;  Thus, we hope that SOL is not only a machine learning tool, but also a comprehensive experimental platform for conducting online learning research.  The following figure shows the framework of the system.![](framework.png).
 
 
 ## How to Add New Algorithms
@@ -163,7 +163,7 @@ int AddReader(const std::string& path, const std::string& dtype, int pass_num = 
 
 By default, **dtype** supports "svm", "bin", and "csv". Extension of Data reader is to  implement a reader for a new data type.
 
-The new type of data reader should inherit from the base class **DataReader**, (in *include/lsol/pario/data_reader.h*) and implement the interfaces as follows:
+The new type of data reader should inherit from the base class **DataReader**, (in *include/sol/pario/data_reader.h*) and implement the interfaces as follows:
 
 - **Open data file**:
   ```c++
