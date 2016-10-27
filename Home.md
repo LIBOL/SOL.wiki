@@ -108,9 +108,9 @@ SOL is released under the Apache 2.0 open source license.
 
 Please cite SOL in your publications if it helps your research:
 
-@article{libsol2016,<br>
-Author = {Wu, Yue and Hoi, Steven C.H. and Yu, Nenghai},<br>
-Journal = {SMU Technical Report (SMU-TR-2016-07-25)},<br>
+@article{sol2016,<br>
+Author = {Yue Wu, Steven C.H. Hoi, Chenghao Liu, Jing Lu, Doyen Sahoo, Nenghai Yu},<br>
+Journal = {SMU Technical Report (SMU-TR-2016-10-27)},<br>
 Title = {SOL: A Library for Scalable Online Learning Algorithms},<br>
 Year = {2016},<br>
 url= {http://libsol.stevenhoi.org}<br>
